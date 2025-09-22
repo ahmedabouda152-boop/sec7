@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>جدول سكشن 7</title>
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-container">
+      <header class="app-header">
+        <h1>جدول سكشن 7</h1>
+        <p class="subtitle">اضغط على اليوم لعرض جدول المحاضرات والسكاشن</p>
+      </header>
+
+      <section class="days-section" aria-label="أيام الأسبوع">
+        <div class="days-grid" id="daysGrid">
+          <button class="day-card" data-day="السبت" aria-pressed="false">السبت</button>
+          <button class="day-card" data-day="الأحد" aria-pressed="false">الأحد</button>
+          <button class="day-card" data-day="الإثنين" aria-pressed="false">الإثنين</button>
+          <button class="day-card" data-day="الثلاثاء" aria-pressed="false">الثلاثاء</button>
+          <button class="day-card" data-day="الأربعاء" aria-pressed="false">الأربعاء</button>
+          <button class="day-card" data-day="الخميس" aria-pressed="false">الخميس</button>
+          <button class="day-card" data-day="الجمعة" aria-pressed="false">الجمعة</button>
+        </div>
+      </section>
+
+      <section class="schedule-section" aria-live="polite">
+        <h2 id="scheduleTitle">اختر يوماً من الأسبوع</h2>
+        <div id="scheduleContainer" class="schedule-container empty">
+          <div class="empty-state">لا يوجد بيانات معروضة. اختر يوماً لعرض الجدول.</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('service-worker.js');
+        });
+      }
+    </script>
+  </body>
+  </html>
+
+

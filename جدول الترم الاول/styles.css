@@ -1,0 +1,60 @@
+/* Basic reset */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans Arabic", "Noto Sans", Ubuntu, Cantarell, "Fira Sans", "Droid Sans", sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.app-container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.app-header h1 { margin: 0 0 8px; font-weight: 800; letter-spacing: -0.02em; }
+.app-header .subtitle { margin: 0 0 20px; color: #94a3b8; }
+
+/* Days grid */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.day-card {
+  background: linear-gradient(180deg, #1e293b, #0b1220);
+  border: 1px solid #283449;
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.2s ease;
+  text-align: center;
+}
+.day-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.2); border-color: #334155; }
+.day-card[aria-pressed="true"] { outline: 2px solid #22d3ee; border-color: #22d3ee; }
+
+/* Schedule section */
+.schedule-section { margin-top: 28px; }
+#scheduleTitle { margin: 0 0 12px; font-size: 22px; color: #a5b4fc; }
+
+.schedule-container { background: #0b1220; border: 1px solid #283449; border-radius: 12px; padding: 16px; }
+.schedule-container.empty { display: flex; align-items: center; justify-content: center; min-height: 120px; color: #94a3b8; }
+
+/* Make table scroll on small screens */
+.table-wrapper { width: 100%; overflow-x: auto; }
+
+table.schedule-table { width: 100%; border-collapse: collapse; }
+table.schedule-table th, table.schedule-table td { border-bottom: 1px solid #233046; padding: 12px 10px; }
+table.schedule-table th { text-align: right; color: #cbd5e1; font-weight: 700; background: #111827; position: sticky; top: 0; }
+table.schedule-table tr:hover td { background: rgba(148, 163, 184, 0.06); }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #1f2937; border: 1px solid #334155; color: #cbd5e1; }
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .day-card { font-size: 18px; padding: 16px; }
+  table.schedule-table th, table.schedule-table td { padding: 10px 8px; }
+}
+
+
